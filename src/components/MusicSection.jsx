@@ -1,4 +1,5 @@
 import imagenPortadaAlbum from '../assets/imagenes/Navidades Luis Miguel.webp'
+import imagenLetrasNavidades from '../assets/imagenes/letras-navidades-nitidas.webp'
 import { GuirnaldaSeccion } from './ChristmasDecor'
 import { DiscoVinilo } from './VinylRecord'
 
@@ -27,18 +28,12 @@ export function SeccionMusical() {
             <p className="eyebrow">Momentos musicales</p>
             <h2>La banda sonora<br /><em>de diciembre.</em></h2>
           </div>
-          <div className="music-intro">
-            <span className="music-staff" aria-hidden="true">♪ ♫ ♪</span>
-            <p>Una noche de gala para escuchar el álbum y recorrer su repertorio.</p>
-          </div>
         </div>
         <div className="gala-music-panel">
           <div className="gala-vinyl-column"><DiscoVinilo /></div>
           <div className="gala-program">
             <div className="program-heading">
-              <p className="eyebrow eyebrow-light">El repertorio</p>
-              <h3>Navidades · Luis Miguel</h3>
-              <span>Programa de la noche</span>
+              <img className="program-lettering" src={imagenLetrasNavidades} alt="Navidades · Luis Miguel" />
             </div>
             <div className="album-tracklist" aria-label="Temas del álbum Navidades">
               <div className="tracklist-heading"><span>11 temas</span></div>
