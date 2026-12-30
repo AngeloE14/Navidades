@@ -2572,6 +2572,26 @@ h3 {
     width: 100%;
   }
 
+  .nochebuenas-layer {
+    opacity: .72;
+    z-index: 0;
+  }
+
+  .nochebuena {
+    transform: scale(.72);
+  }
+
+  .nochebuena-left {
+    left: -22px;
+    top: 175px;
+  }
+
+  .nochebuena-right {
+    right: -22px;
+    top: 420px;
+    transform: rotate(18deg) scale(.62);
+  }
+
   .hero-title {
     max-width: min(100%, 380px);
   }
@@ -2617,6 +2637,7 @@ h3 {
 
   .photo-side-label {
     left: 0;
+    display: none;
   }
 
   .intro-ribbon {
@@ -2639,7 +2660,29 @@ h3 {
   }
 
   .awards-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
     margin-top: 33px;
+  }
+
+  .award-item {
+    min-height: 118px;
+    padding: 18px;
+  }
+
+  .award-number {
+    flex-basis: 58px;
+    font-size: 34px;
+    height: 58px;
+    width: 58px;
+  }
+
+  .award-label {
+    font-size: 21px;
+  }
+
+  .award-label strong {
+    font-size: 23px;
   }
 
   .awards-story {
@@ -2651,6 +2694,12 @@ h3 {
 
   .awards-story-copy {
     font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .awards-story-lead {
+    font-size: 11px;
+    letter-spacing: .05em;
   }
 
   .awards-story-copy h3 {
@@ -2670,6 +2719,10 @@ h3 {
   .music-section {
     padding-bottom: 38px;
     padding-top: 78px;
+  }
+
+  .music-section .section-heading {
+    margin-bottom: 34px;
   }
 
   .transition-garland {
@@ -2755,6 +2808,25 @@ h3 {
   .album-ticket {
     grid-template-columns: 56px minmax(0, auto);
     min-height: 68px;
+    width: min(100%, 360px);
+  }
+
+  .ticket-copy {
+    align-items: flex-start;
+  }
+
+  .ticket-copy strong {
+    white-space: normal;
+  }
+
+  .track-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vinyl-copyright {
+    font-size: 8px;
+    padding-inline: 8px;
   }
 
   .ticket-cover {
@@ -2789,6 +2861,10 @@ h3 {
     padding-bottom: 20px;
   }
 
+  .time-unit {
+    min-width: 0;
+  }
+
   .album-tracklist ol {
     columns: 1;
   }
@@ -2820,6 +2896,8 @@ h3 {
 
   .occasion-button {
     font-size: 16px;
+    line-height: 1.1;
+    min-width: 0;
     padding: 11px 6px;
   }
 
@@ -2839,6 +2917,7 @@ h3 {
   .postcard-actions .button {
     flex: 1 1 145px;
     min-width: 0;
+    width: 100%;
   }
 
   .postcard-art {
@@ -2908,6 +2987,11 @@ h3 {
 
   .intro-ribbon p {
     font-size: 15px;
+    line-height: 1.15;
+  }
+
+  .ribbon-symbol {
+    flex: 0 0 auto;
   }
 
   .section-heading h2 {
@@ -2938,6 +3022,7 @@ h3 {
   }
 
   .album-tracklist li {
+    gap: 8px;
     font-size: 16px;
     padding-block: 9px;
   }
@@ -2958,7 +3043,7 @@ h3 {
   }
 
   .ticket-copy strong {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .countdown-display {
@@ -2977,6 +3062,7 @@ h3 {
 
   .occasion-button {
     font-size: 15px;
+    line-height: 1.08;
     padding-inline: 4px;
   }
 
@@ -3046,6 +3132,10 @@ h3 {
     max-width: 270px;
   }
 
+  .hero-intro {
+    font-size: 17px;
+  }
+
   .vinyl-record {
     width: 276px;
   }
@@ -3056,7 +3146,9 @@ h3 {
   }
 
   .occasion-button {
+    font-size: 13px;
     letter-spacing: -.02em;
+    padding-inline: 2px;
   }
 
   .countdown-display {
