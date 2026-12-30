@@ -4,7 +4,9 @@ Página React de una sola pantalla con scroll, inspirada en el álbum **Navidade
 
 ## Portada del disco
 
-![Portada del álbum Navidades de Luis Miguel](./src/assets/imagenes/Navidades%20Luis%20Miguel.webp)
+Ruta de la portada: `src/assets/imagenes/Navidades Luis Miguel.webp`
+
+![Portada del álbum Navidades de Luis Miguel](<src/assets/imagenes/Navidades Luis Miguel.webp>)
 
 ## Arranque
 

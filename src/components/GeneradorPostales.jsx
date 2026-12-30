@@ -237,9 +237,6 @@ async function crearImagenPostal({ idOcasion, destinatario, mensaje, firma }) {
   contexto.fillStyle = '#d8ae60'
   contexto.font = 'italic 38px Georgia, serif'
   envolverTextoCanvas(contexto, firma || 'Con cariño', 735, 765, 650, 48, 2)
-  contexto.fillStyle = 'rgba(245, 231, 191, .72)'
-  contexto.font = '18px Arial, sans-serif'
-  contexto.fillText('FAN MADE · NO OFICIAL', 735, 875)
   return lienzo.toDataURL('image/png')
 }
 

@@ -17,13 +17,6 @@ const PISTAS_AUDIO = [
 ]
 
 const DURACION_FUNDIDO = 2
-const NOTAS_MUSICALES = [
-  { simbolo: '♪', posicionX: '33%', posicionY: '54%', desplazamientoX: '-42px', retraso: '0s', duracion: '2.9s' },
-  { simbolo: '♫', posicionX: '44%', posicionY: '47%', desplazamientoX: '-24px', retraso: '-.8s', duracion: '3.4s' },
-  { simbolo: '♪', posicionX: '53%', posicionY: '55%', desplazamientoX: '22px', retraso: '-1.5s', duracion: '3.1s' },
-  { simbolo: '♬', posicionX: '63%', posicionY: '44%', desplazamientoX: '48px', retraso: '-2.2s', duracion: '3.7s' },
-  { simbolo: '♫', posicionX: '71%', posicionY: '51%', desplazamientoX: '68px', retraso: '-2.9s', duracion: '3.3s' },
-]
 
 function barajarFisherYates(lista) {
   const mezcla = [...lista]
@@ -270,25 +263,6 @@ export function DiscoVinilo() {
           <span className="vinyl-label-hole" />
         </div>
       </button>
-      {reproduciendo && (
-        <div className="vinyl-musical-notes" aria-hidden="true">
-          {NOTAS_MUSICALES.map((nota, indice) => (
-            <span
-              className="vinyl-musical-note"
-              key={`${nota.simbolo}-${indice}`}
-              style={{
-                '--nota-x': nota.posicionX,
-                '--nota-y': nota.posicionY,
-                '--nota-desplazamiento': nota.desplazamientoX,
-                '--nota-retraso': nota.retraso,
-                '--nota-duracion': nota.duracion,
-              }}
-            >
-              {nota.simbolo}
-            </span>
-          ))}
-        </div>
-      )}
       <span className="vinyl-reflection vinyl-reflection-wide" aria-hidden="true" />
       <div className="vinyl-player-status" aria-live="polite">
         <strong>{pistaActiva?.nombre || 'Toca el vinilo'}</strong>
