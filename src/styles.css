@@ -2793,6 +2793,11 @@ h3 {
     padding-top: calc(var(--tamano-edicion-vinilo) + 8px);
   }
 
+  .vinyl-edition-art {
+    left: 0;
+    top: -18px;
+  }
+
   .vinyl-record {
     width: min(330px, 82vw);
   }
@@ -2903,6 +2908,12 @@ h3 {
 
   .postcard-form,
   .postcard-preview-column {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .occasion-picker {
+    max-width: none;
     width: 100%;
   }
 
@@ -3012,6 +3023,11 @@ h3 {
     padding-top: calc(var(--tamano-edicion-vinilo) + 8px);
   }
 
+  .vinyl-edition-art {
+    left: 0;
+    top: -15px;
+  }
+
   .vinyl-record {
     margin-top: 0;
     width: min(310px, 82vw);
@@ -3074,6 +3090,11 @@ h3 {
   .postcard-actions .button {
     flex-basis: 100%;
   }
+
+  .postcard-heading h2 {
+    font-size: clamp(38px, 11vw, 44px);
+    line-height: .88;
+  }
 }
 
 @media (max-width: 375px) {
@@ -3100,6 +3121,11 @@ h3 {
 
   .gala-music-panel {
     padding-inline: 7px;
+  }
+
+  .vinyl-edition-art {
+    left: 0;
+    top: -10px;
   }
 
   .gala-program {
@@ -3130,6 +3156,10 @@ h3 {
 
   .hero-title {
     max-width: 270px;
+  }
+
+  .vinyl-edition-art {
+    top: -7px;
   }
 
   .hero-intro {
