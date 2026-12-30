@@ -1,7 +1,7 @@
-import imagenPortadaAlbum from '../assets/imagenes/Navidades Luis Miguel.webp'
+import imagenPortadaOriginal from '../assets/imagenes/Navidades Luis Miguel.webp'
 import imagenLetrasNavidades from '../assets/imagenes/letras-navidades-nitidas.webp'
-import { GuirnaldaSeccion } from './ChristmasDecor'
-import { DiscoVinilo } from './VinylRecord'
+import { GuirnaldaSeccion } from './DecoracionNavidena'
+import { DiscoVinilo } from './DiscoVinilo'
 
 const ENLACE_ALBUM = 'https://luismiguel.lnk.to/NavidadesLuisMiguel'
 const REPERTORIO_ALBUM = [
@@ -11,7 +11,7 @@ const REPERTORIO_ALBUM = [
   'Blanca Navidad',
   'Navidad, Navidad',
   'Estaré En Mi Casa Esta Navidad',
-  'Mi humilde oración',
+  'Mi Humilde Oración',
   'Va A Nevar',
   'Sonríe',
   'Llegó La Navidad',
@@ -35,16 +35,21 @@ export function SeccionMusical() {
             <div className="program-heading">
               <img className="program-lettering" src={imagenLetrasNavidades} alt="Navidades · Luis Miguel" />
             </div>
-            <div className="album-tracklist" aria-label="Temas del álbum Navidades">
-              <div className="tracklist-heading"><span>11 temas</span></div>
-              <ol>{REPERTORIO_ALBUM.map((tema) => <li key={tema}><span>{tema}</span></li>)}</ol>
+            <div className="album-tracklist" aria-label="Canciones del álbum Navidades">
+              <div className="tracklist-heading"><span>11 canciones</span></div>
+              <ol>
+                {REPERTORIO_ALBUM.map((tema) => (
+                  <li key={tema}>
+                    <span className="track-name">{tema}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
             <a className="album-ticket" href={ENLACE_ALBUM} target="_blank" rel="noreferrer">
-              <span className="ticket-cover"><img src={imagenPortadaAlbum} alt="Portada de Navidades" /></span>
+              <span className="ticket-cover"><img src={imagenPortadaOriginal} alt="Portada de Navidades" /></span>
               <span className="ticket-copy">
-                <strong>Escuchar el álbum <span aria-hidden="true">↗</span></strong>
+                <strong>Escuchar el álbum</strong>
               </span>
-              <span className="ticket-notch" aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -2,6 +2,10 @@
 
 Página React de una sola pantalla con scroll, inspirada en el álbum **Navidades** (2006) de Luis Miguel y las celebraciones de fin de año.
 
+## Portada del disco
+
+![Portada del álbum Navidades de Luis Miguel](./src/assets/imagenes/Navidades%20Luis%20Miguel.webp)
+
 ## Arranque
 
 ```bash
@@ -15,7 +19,7 @@ Los recursos usados están organizados en `src/assets/imagenes` y `src/assets/ic
 
 En `src/main.jsx`:
 
-- Cambia `IMAGEN_DESTACADA` por la ruta/import de la foto destacada. Las fotos incluidas se sirven en `.webp` para reducir peso.
-- Cambia `ENLACE_ALBUM` dentro de `src/components/MusicSection.jsx` si quieres sustituir el enlace oficial del álbum.
+- Cambia `imagenDestacadaPrincipal` por la ruta/import de la foto destacada. Las fotos incluidas se sirven en `.webp` para reducir peso.
+- Cambia `ENLACE_ALBUM` dentro de `src/components/SeccionMusical.jsx` si quieres sustituir el enlace oficial del álbum.
 
-La postal usa siempre la portada WebP del álbum, cambia de diseño según la ocasión y se genera en el cliente con Canvas. El vinilo de la sección musical es decorativo y no reproduce audio. La página no es oficial, no está afiliada a Luis Miguel ni a Spotify, y no contiene letras de canciones.
+La postal usa siempre la portada WebP del álbum, cambia de diseño según la ocasión y se genera en el cliente con Canvas. El reproductor del vinilo usa los cinco audios locales mediante Web Audio API. La página no es oficial, no está afiliada a Luis Miguel ni a Spotify, y no contiene letras de canciones.

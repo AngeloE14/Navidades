@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import imagenDestacadaAsset from './assets/imagenes/Luis Miguel.webp'
+import imagenDestacada from './assets/imagenes/Luis Miguel.webp'
+import imagenPortadaReconocimientos from './assets/imagenes/Navidades Luis Miguel.webp'
+import imagenNavidadesCaligrafia from './assets/imagenes/Navidades caligrafia.webp'
 import {
   ArbolNavideno,
   CapaNieve,
@@ -9,12 +11,13 @@ import {
   GuirnaldaTransicion,
   LucesNavidenas,
   MarcadorMedios,
-} from './components/ChristmasDecor'
-import { SeccionMusical } from './components/MusicSection'
-import { GeneradorPostales } from './components/PostcardGenerator'
+  Nochebuenas,
+} from './components/DecoracionNavidena'
+import { SeccionMusical } from './components/SeccionMusical'
+import { GeneradorPostales } from './components/GeneradorPostales'
 import './styles.css'
 
-const IMAGEN_DESTACADA = imagenDestacadaAsset
+const imagenDestacadaPrincipal = imagenDestacada
 
 function rellenarNumero(numero) {
   return String(numero).padStart(2, '0')
@@ -28,17 +31,19 @@ function formatearFecha(fecha) {
   }).format(fecha)
 }
 
+function obtenerProximoAno(fecha) {
+  return new Date(fecha.getFullYear() + 1, 0, 1)
+}
+
 function Aplicacion() {
   const [ahora, establecerAhora] = useState(new Date())
-  const [proximoAno] = useState(() => {
-    const fechaActual = new Date()
-    return new Date(fechaActual.getFullYear() + 1, 0, 1)
-  })
 
   useEffect(() => {
     const temporizador = window.setInterval(() => establecerAhora(new Date()), 1000)
     return () => window.clearInterval(temporizador)
   }, [])
+
+  const proximoAno = useMemo(() => obtenerProximoAno(ahora), [ahora])
 
   const cuentaRegresiva = useMemo(() => {
     const segundosTotales = Math.max(0, Math.floor((proximoAno.getTime() - ahora.getTime()) / 1000))
@@ -55,22 +60,16 @@ function Aplicacion() {
     <div className="app">
       <CapaNieve />
       <LucesNavidenas />
-
-      <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Volver al inicio">
-          <span className="brand-mark">NM</span>
-          <span className="brand-copy"><strong>Navidades</strong><small>un homenaje de fan</small></span>
-        </a>
-      </header>
+      <Nochebuenas />
 
       <main>
         <section className="hero section-shell" id="inicio">
           <div className="hero-copy">
-            <p className="eyebrow">Una celebración en clave de salón</p>
-            <h1>Navidades<span className="title-period">.</span></h1>
+            <div className="hero-title" aria-label="Navidades">
+              <img className="hero-title-lettering" src={imagenNavidadesCaligrafia} alt="Navidades" />
+            </div>
             <p className="hero-intro">Que el último mes del año suene a orquesta, terciopelo y una copa levantada hacia lo que viene.</p>
             <div className="hero-actions">
-              <a className="button button-gold" href="#musica">Entrar al salón <span aria-hidden="true">↘</span></a>
               <span className="hero-note">Luis Miguel · 2006</span>
             </div>
             <div className="hero-signature" aria-hidden="true">
@@ -83,17 +82,13 @@ function Aplicacion() {
             <ArbolNavideno />
             <DetallesFestivos />
             <div className="featured-photo">
-              {IMAGEN_DESTACADA ? (
-                <img src={IMAGEN_DESTACADA} alt="Luis Miguel en tu fotografía destacada" />
+              {imagenDestacadaPrincipal ? (
+                <img src={imagenDestacadaPrincipal} alt="Luis Miguel en tu fotografía destacada" />
               ) : (
-                <MarcadorMedios titulo="Tu fotografía destacada" detalle="Añade una imagen en IMAGEN_DESTACADA" />
+                <MarcadorMedios titulo="Tu fotografía destacada" detalle="Añade una imagen destacada" />
               )}
               <span className="photo-corner photo-corner-top" aria-hidden="true" />
               <span className="photo-corner photo-corner-bottom" aria-hidden="true" />
-              <div className="featured-caption">
-                <span>Luis Miguel</span>
-                <span>Navidades</span>
-              </div>
             </div>
             <span className="photo-side-label">Una noche para recordar</span>
           </div>
@@ -105,24 +100,38 @@ function Aplicacion() {
           <span className="ribbon-symbol" aria-hidden="true">✦</span>
         </section>
 
-        <section className="awards-section section-shell" id="premios">
-          <GuirnaldaSeccion />
-          <div className="awards-heading">
-            <div>
-              <p className="eyebrow">Reconocimientos</p>
-              <h2>Un álbum<br /><em>premiado.</em></h2>
+        <section className="awards-section" id="premios">
+          <div className="section-shell awards-section-inner">
+            <GuirnaldaSeccion />
+            <div className="awards-heading">
+              <div>
+                <p className="eyebrow">Reconocimientos</p>
+                <h2>Un álbum<br /><em>premiado.</em></h2>
+              </div>
             </div>
-            <p>El brillo de <em>Navidades</em> también quedó en sus reconocimientos.</p>
-          </div>
-          <div className="awards-list" aria-label="Premios obtenidos por el álbum Navidades">
-            <article className="award-item">
-              <span className="award-number">7</span>
-              <span className="award-label">Discos<br /><strong>Platino</strong></span>
-            </article>
-            <article className="award-item">
-              <span className="award-number">2</span>
-              <span className="award-label">Discos<br /><strong>Oro</strong></span>
-            </article>
+            <div className="awards-list" aria-label="Premios obtenidos por el álbum Navidades">
+              <article className="award-item">
+                <span className="award-number">7</span>
+                <span className="award-label">Discos<br /><strong>Platino</strong></span>
+              </article>
+              <article className="award-item">
+                <span className="award-number">2</span>
+                <span className="award-label">Discos<br /><strong>Oro</strong></span>
+              </article>
+            </div>
+              <div className="awards-story">
+                <div className="awards-story-copy">
+                  <h3>NAVIDADES LUIS MIGUEL</h3>
+                  <p className="awards-story-lead">EL ÁLBUM NAVIDEÑO MÁS VENDIDO EN LA HISTORIA DE LA MÚSICA EN ESPAÑOL</p>
+                  <p>“Navidades Luis Miguel” se consolida como el disco navideño en español más vendido del mundo.</p>
+                  <p>Certificado multiplatino en Estados Unidos, el álbum debutó en el puesto N.º 1 del ranking <em>Billboard Top Latin Albums en 2006</em> y mantiene el récord histórico como el álbum navideño en español más vendido de todos los tiempos, tanto en formato físico como digital.</p>
+                  <p>Lanzado con 11 adaptaciones al español de clásicos navideños, el disco también fue nominado al Grammy en la categoría <em>“Mejor Álbum de Pop Latino”</em> en la 50.ª edición de los premios.</p>
+                  <p className="awards-source">Fuente: Warner Music México</p>
+                </div>
+                <figure className="awards-cover">
+                  <img src={imagenPortadaReconocimientos} alt="Portada del álbum Navidades de Luis Miguel" />
+                </figure>
+              </div>
           </div>
         </section>
 
